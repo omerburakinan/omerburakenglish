@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Photo placeholder">
+  <rect width="1600" height="900" fill="#D1E2F0"/>
+  <ellipse cx="384" cy="180" rx="208" ry="58.5" fill="#FDF2E1"/>
+  <ellipse cx="528" cy="225" rx="160" ry="45" fill="#FDF2E1"/>
+  <ellipse cx="1152" cy="126" rx="176" ry="45" fill="#FDF2E1"/>
+  <path d="M0 594 L320 360 L608 522 L992 270 L1344 495 L1600 396 V900 H0Z" fill="#263129" fill-opacity=".88"/>
+  <path d="M0 720 Q400 648 800 720 T1600 702 V900 H0Z" fill="#BEDD93"/>
+</svg>

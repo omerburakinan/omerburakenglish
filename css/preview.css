@@ -1,0 +1,81 @@
+/* ==========================================================================
+   PREVIEW-ONLY STYLES
+   --------------------------------------------------------------------------
+   These styles draw the header, footer and notices you see when you open the
+   pages on your computer. Squarespace provides its own header and footer, so
+   this file is NEVER pasted into Squarespace. Class names start with "pv-".
+   ========================================================================== */
+
+/* Always reserve space for the scrollbar. Without this, short pages have no
+   scrollbar and long pages do, so the centred content jumps sideways by the
+   scrollbar's width whenever you move between pages. */
+html { scrollbar-gutter: stable; background: #FDF2E1; }
+
+/* Smooth cross-fade between pages instead of a hard white flash
+   (supported by recent Chrome and Edge; others just load normally). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+body { margin: 0; background: #FDF2E1; }
+.pv-skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  padding: 0.75rem 1rem; background: #263129; color: #FDF2E1;
+  font: 600 1rem 'Figtree', system-ui, sans-serif;
+}
+.pv-skip:focus { top: 1rem; }
+
+.pv-header { border-bottom: 1.5px solid #4A2C24; font-family: 'Figtree', system-ui, sans-serif; }
+.pv-header__inner {
+  max-width: 68rem; margin-inline: auto; padding: 1rem 1.25rem;
+  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between;
+}
+.pv-brand { font: 700 1.25rem 'Bricolage Grotesque', system-ui, sans-serif; color: #4A2C24; text-decoration: none; }
+.pv-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.pv-nav a { display: inline-block; padding: 0.6rem 0; color: #263129; text-decoration: none; font-weight: 500; }
+.pv-nav a:hover, .pv-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
+.pv-nav a:focus-visible, .pv-brand:focus-visible { outline: 3px solid #4A2C24; outline-offset: 3px; }
+
+/* Phone menu button: hidden on wide screens, shown on small ones. */
+.pv-burger {
+  display: none;
+  width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
+  border: 1.5px solid #4A2C24; border-radius: 10px; background: #FFF9EE;
+  align-items: center; justify-content: center;
+}
+.pv-burger:focus-visible { outline: 3px solid #4A2C24; outline-offset: 3px; }
+/* The three bars are drawn with CSS, so no icon file is needed. */
+.pv-burger__bars, .pv-burger__bars::before, .pv-burger__bars::after {
+  display: block; width: 1.25rem; height: 2px; background: #4A2C24;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.pv-burger__bars { position: relative; }
+.pv-burger__bars::before, .pv-burger__bars::after { content: ''; position: absolute; left: 0; }
+.pv-burger__bars::before { top: -6px; }
+.pv-burger__bars::after { top: 6px; }
+.pv-burger[aria-expanded="true"] .pv-burger__bars { background: transparent; }
+.pv-burger[aria-expanded="true"] .pv-burger__bars::before { top: 0; transform: rotate(45deg); }
+.pv-burger[aria-expanded="true"] .pv-burger__bars::after { top: 0; transform: rotate(-45deg); }
+
+@media (max-width: 40rem) {
+  .pv-header__inner { padding-block: 0.6rem; gap: 0.25rem 1rem; }
+  .pv-brand { font-size: 1.1rem; }
+  .pv-burger { display: inline-flex; }
+  .pv-nav { display: none; width: 100%; flex-direction: column; gap: 0; padding-bottom: 0.5rem; }
+  .pv-nav.is-open { display: flex; }
+  .pv-nav a { padding: 0.8rem 0; border-top: 1px solid #D9C9B3; font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-burger__bars, .pv-burger__bars::before, .pv-burger__bars::after { transition: none; }
+}
+
+.pv-footer {
+  border-top: 1.5px solid #4A2C24; padding: 2rem 1.25rem; text-align: center;
+  color: #4B5A50; font: 400 0.95rem 'Figtree', system-ui, sans-serif;
+}
+
+/* Note that reminds you which parts are preview-only. */
+.pv-note {
+  max-width: 68rem; margin: 1rem auto 0; padding: 0.75rem 1rem; border-radius: 10px;
+  background: #BEDD93; color: #263129; font: 400 0.95rem/1.5 'Figtree', system-ui, sans-serif;
+}
