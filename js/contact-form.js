@@ -2,18 +2,18 @@
    CONTACT FORM  (js/contact-form.js)
    ----------------------------------------------------------------------------
    A static site cannot send email by itself, so the form is posted to
-   FormSubmit (https://formsubmit.co), a free service that forwards every
-   submission to the address in the form's data-to="..." attribute
-   (contact.html). The first submission ever sent makes FormSubmit email you
-   a one-time activation link; click it once and it works from then on.
+   Web3Forms (https://web3forms.com), a free service that emails every
+   submission to the address the access key was created for.
 
    If sending fails (offline, blocked), the visitor gets a mailto: link with
    the same message, so a request is never lost.
 
-   EDIT: the address lives in ONE place: data-to on the <form> in contact.html.
+   EDIT: in contact.html, on the <form>:
+     data-key = your Web3Forms access key (safe to be public)
+     data-to  = your e-mail address (used for the mailto: fallback)
    ========================================================================== */
 (function () {
-  var form = document.querySelector('.ob-form[data-to]');
+  var form = document.querySelector('.ob-form[data-key]');
   if (!form) return;
 
   var status = form.querySelector('.ob-form__status');
@@ -63,14 +63,14 @@
     button.disabled = true;
     show(TEXT.sending);
 
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(form.dataset.to), {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: 'Tanışma görüşmesi talebi: ' + value('name'),
-        _replyto: value('email'),
-        _template: 'table',
-        _captcha: 'false',
+        access_key: form.dataset.key,
+        subject: 'Tanışma görüşmesi talebi: ' + value('name'),
+        from_name: 'Ömer Burak English web sitesi',
+        replyto: value('email'),
         'Ad': value('name'),
         'E-posta': value('email'),
         'Seviye': value('level'),
@@ -78,12 +78,9 @@
         'Uygun zamanlar': value('times')
       })
     })
-      .then(function (response) {
-        if (!response.ok) throw new Error('send failed');
-        return response.json();
-      })
+      .then(function (response) { return response.json(); })
       .then(function (result) {
-        if (String(result.success) !== 'true') throw new Error('send failed');
+        if (!result.success) throw new Error('send failed');
         form.reset();
         show(TEXT.ok);
       })
