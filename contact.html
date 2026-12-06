@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/preview.css">
   <script src="js/preview.js" defer></script>
+  <script src="js/contact-form.js" defer></script>
 </head>
 <body>
 
@@ -37,11 +38,9 @@
 <!-- ========================================================================
      SECTION: contact
      Left side: the explanation, your contact details and a PHOTO SLOT (4:3).
-     Right side: the booking form. The form below is PREVIEW-ONLY, because a
-     form pasted into a Code Block cannot save or email what people type.
-     On Squarespace, use a Scheduling block or a Form block for that part
-     (see README.md, "Booking and the contact form").
-     EDIT: everything in square brackets [like this].
+     Right side: the booking form. It is emailed to you through FormSubmit
+     (see js/contact-form.js), because a static site cannot send email itself.
+     EDIT: everything in square brackets [like this], and data-to on the form.
      ======================================================================== -->
 <!-- SECTION: contact -->
 <section class="ob ob-section" aria-labelledby="ob-contact-title">
@@ -58,7 +57,7 @@
       <dl class="ob-contact-list">
         <div>
           <dt><span class="ob-icon ob-icon--mail" aria-hidden="true"></span>E-posta</dt>
-          <dd><a class="ob-link" href="mailto:you@example.com">[e-posta adresiniz]</a></dd>
+          <dd><a class="ob-link" href="mailto:omerburakinan@omerburakenglish.com">omerburakinan@omerburakenglish.com</a></dd>
         </div>
         <div>
           <dt><span class="ob-icon ob-icon--globe" aria-hidden="true"></span>Saat dilimi</dt>
@@ -75,9 +74,10 @@
       </figure>
     </div>
 
-    <!-- PREVIEW-ONLY: sample form so you can see the design -->
+    <!-- FORM: opens the visitor's mail app with a ready-written email (see js/contact-form.js).
+         EDIT: put your real e-mail address in data-to below. -->
     <div>
-      <form class="ob-form" onsubmit="event.preventDefault()" aria-label="Tanışma görüşmesi talebi">
+      <form class="ob-form" data-to="omerburakinan@omerburakenglish.com" aria-label="Tanışma görüşmesi talebi">
         <div class="ob-field">
           <label for="name">Adınız</label>
           <input id="name" name="name" type="text" autocomplete="name" required>
@@ -104,11 +104,12 @@
           <input id="times" name="times" type="text" autocomplete="off">
           <span class="ob-hint">Saat diliminizi de yazın.</span>
         </div>
+        <!-- Hidden trap field for spam bots (leave it empty and hidden). -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="ob-btn" type="submit">Görüşme talep et</button>
+        <p class="ob-hint ob-form__status" role="status" aria-live="polite"></p>
       </form>
-      <p class="pv-note">Yalnızca önizleme: bu form hiçbir şey göndermez. Squarespace’te yerine bir Scheduling veya Form bloğu gelir.</p>
     </div>
-    <!-- /PREVIEW-ONLY -->
 
   </div>
 </section>
